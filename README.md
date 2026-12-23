@@ -53,6 +53,7 @@ Everyone with edit access can type in a document at once.
 | [Tailwind CSS](https://tailwindcss.com) | Styling |
 | [shadcn/ui](https://ui.shadcn.com) and [Radix](https://www.radix-ui.com) | Accessible dialogs, popovers and selects |
 | [Sentry](https://sentry.io) | Error tracking |
+| [Vercel](https://vercel.com) | Deployment and hosting |
 
 ## How it works
 
@@ -69,7 +70,7 @@ Clerk confirms who the user is, and a server route passes that identity to Liveb
 - **Live collaboration.** Connecting Lexical to Liveblocks meant treating a document as shared state that many people change at once, with presence kept separate from the content.
 - **Authentication with Clerk.** Signing in is only the first step. The session has to be checked on the server and carried over to Liveblocks, and each server action needs its own permission check because it can be called without going through the UI.
 - **Error tracking with Sentry.** Errors are captured in the browser, server and edge runtimes, with a global error page as a fallback. Uploading source maps makes production stack traces readable.
-- **Hosting and domains.** I registered the domain with Hostinger and connected it to the deployed app. That covered production environment variables, pointing the domain at the app, and the upkeep a live site needs, including renewals.
+- **Hosting and domains.** I deployed the app on Vercel and connected a domain registered with Hostinger. That covered production environment variables, pointing the domain at the app, and the upkeep a live site needs, including renewals.
 
 ## What's next
 
