@@ -15,7 +15,7 @@ npx tsc --noEmit   # type check; run it yourself, `next build` ignores type erro
 
 There is no test suite.
 
-`.env.local` needs `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL` and `LIVEBLOCKS_SECRET_KEY`. `SENTRY_AUTH_TOKEN` is for source map uploads.
+`.env.local` needs `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL` and `LIVEBLOCKS_SECRET_KEY`. Sentry is optional: `NEXT_PUBLIC_SENTRY_DSN` turns on error reporting, and `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` are for source map uploads.
 
 ## Architecture
 
