@@ -6,7 +6,7 @@ import Image from "next/image";
 import AddDocumentBtn from "@/components/AddDocumentBtn";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { getDocument, getDocuments } from "@/lib/actions/room.actions";
+import { getDocuments } from "@/lib/actions/room.actions";
 import { metadata } from "../layout";
 import Link from "next/link";
 import { dateConverter } from "@/lib/utils";
@@ -17,9 +17,7 @@ const Home = async () => {
   const clerkUser = await currentUser();
   if (!clerkUser) redirect("/sign-in");
 
-  const roomDocuments = await getDocuments(
-    clerkUser.emailAddresses[0].emailAddress
-  );
+  const roomDocuments = await getDocuments();
 
   return (
     <main className="home-container">
@@ -42,7 +40,7 @@ const Home = async () => {
             />
           </div>
           <ul className="document-ul">
-            {roomDocuments.data.map(({ id, metadata, createdAt }: any) => (
+            {roomDocuments.data.map(({ id, metadata, createdAt, usersAccesses }: any) => (
               <li key={id} className="document-list-item">
                 <Link
                   href={`/documents/${id}`}
@@ -63,7 +61,9 @@ const Home = async () => {
                     </p>
                   </div>
                 </Link>
-                <DeleteModal roomId={id} />
+                {usersAccesses[
+                  clerkUser.emailAddresses[0].emailAddress
+                ]?.includes("room:write") && <DeleteModal roomId={id} />}
               </li>
             ))}
           </ul>

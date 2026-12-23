@@ -8,10 +8,7 @@ const Document = async ({ params: { id } }: SearchParamProps) => {
   const clerkUser = await currentUser();
   if (!clerkUser) redirect("/sign-in");
 
-  const room = await getDocument({
-    roomId: id,
-    userId: clerkUser?.emailAddresses[0].emailAddress,
-  });
+  const room = await getDocument({ roomId: id });
 
   if (!room) redirect("/");
 
@@ -19,7 +16,8 @@ const Document = async ({ params: { id } }: SearchParamProps) => {
 
   const users = await getClerkUsers({ userIds });
 
-  const usersData = users.map((user: User) => ({
+  // Invited emails without a Clerk account come back as null
+  const usersData = users.filter(Boolean).map((user: User) => ({
     ...user,
     userType: room.usersAccesses[user.email]?.includes("room:write")
       ? "editor"

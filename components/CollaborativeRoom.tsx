@@ -49,6 +49,7 @@ const CollaborativeRoom = ({
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
+        editing &&
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
       ) {
@@ -61,7 +62,7 @@ const CollaborativeRoom = ({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [roomId, documentTitle]);
+  }, [roomId, documentTitle, editing]);
 
   useEffect(() => {
     if (editing && inputRef.current) {

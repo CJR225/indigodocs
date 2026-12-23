@@ -2,12 +2,15 @@
 
 import { clerkClient } from "@clerk/nextjs/server";
 import { parseStringify } from "../utils";
-import { liveblocks } from "../liveblocks";
+import { requireRoomAccess, requireUser } from "../auth";
 
 export const getClerkUsers = async ({ userIds }: { userIds: string[] }) => {
   try {
+    await requireUser();
+
     const { data } = await clerkClient.users.getUserList({
       emailAddress: userIds,
+      limit: 500, // Clerk defaults to 10, which would drop collaborators
     });
     const users = data.map((user) => ({
       id: user.id,
@@ -35,7 +38,7 @@ export const getDocumentUsers = async ({
   text: string;
 }) => {
   try {
-    const room = await liveblocks.getRoom(roomId);
+    const room = await requireRoomAccess(roomId, { write: false });
 
     const users = Object.keys(room.usersAccesses).filter(
       (email) => email !== currentUser
