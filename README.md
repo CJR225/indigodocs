@@ -7,7 +7,7 @@
 <p align="center">A collaborative document editor where several people can write in the same document at the same time.</p>
 
 > [!NOTE]
-> **Originally designed and built by hand in 2024, without AI.** Revamped in December 2026 with a rewritten README, a refreshed portfolio presentation and fixes for several access-control bugs.
+> **Originally designed and built by hand in 2024.** Revamped in December 2026 with a rewritten README, a refreshed portfolio presentation and fixes for several access-control bugs.
 
 ![Two people in one document: a collaborator's named cursor in the text, their avatar in the header and a comment thread on the right](docs/images/live-editing.png)
 
